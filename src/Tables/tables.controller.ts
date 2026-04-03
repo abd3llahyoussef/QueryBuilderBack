@@ -1,4 +1,4 @@
-import { Controller, Post, Req, UseGuards, Get } from '@nestjs/common';
+import { Controller, Post, Req, UseGuards } from '@nestjs/common';
 import { TablesService } from './tables.service';
 import { Table } from './tables.interace';
 import type { Request } from 'express';
@@ -17,7 +17,7 @@ export class TablesController {
   }
 
   //get all tables with its fields
-  @Get('getAll')
+  @Post('getAll')
   @UseGuards(AuthGuard)
   async getAllTables(@Req() req: Request): Promise<Table[] | Fields[]> {
     return this.tableService.getAllTables(req);

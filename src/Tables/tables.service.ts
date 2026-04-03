@@ -29,7 +29,7 @@ export class TablesService {
 
   //get all tables with its fields
   async getAllTables(req: Request): Promise<Table[] | Fields[]> {
-    const { user_id } = req.body as { user_id: string };
+    const { user_id } = req.body as { user_id: number };
     if (!user_id) {
       throw new Error('Missing user_id query parameter');
     }
